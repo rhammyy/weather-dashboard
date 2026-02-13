@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Weather Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            text-align: center;
+            max-width: 400px;
+        }
+        h1 {
+            color: #667eea;
+            margin-bottom: 30px;
+        }
+        input {
+            padding: 15px;
+            width: 250px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 16px;
+        }
+        button {
+            padding: 15px 30px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+        button:hover {
+            background: #5568d3;
+        }
+        .weather-info {
+            margin-top: 30px;
+            text-align: left;
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        .weather-info h2 {
+            color: #667eea;
+            margin-top: 0;
+        }
+        .weather-item {
+            padding: 10px 0;
+            border-bottom: 1px solid #ddd;
+        }
+        .weather-item:last-child {
+            border-bottom: none;
+        }
+        .error {
+            color: red;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌤️ Weather Dashboard</h1>
+        
+        <form method="POST" action="/weather">
+            <input type="text" name="city" placeholder="Enter city name" required>
+            <br>
+            <button type="submit">Get Weather</button>
+        </form>
+        
+        {% if error %}
+        <p class="error">❌ City not found. Please try again.</p>
+        {% endif %}
+        
+        {% if weather %}
+        <div class="weather-info">
+            <h2>📍 {{ weather.city }}, {{ weather.country }}</h2>
+            <div class="weather-item">🌡️ Temperature: {{ weather.temp }}°C</div>
+            <div class="weather-item">🤔 Feels like: {{ weather.feels_like }}°C</div>
+            <div class="weather-item">☁️ Conditions: {{ weather.description }}</div>
+            <div class="weather-item">💧 Humidity: {{ weather.humidity }}%</div>
+            <div class="weather-item">💨 Wind: {{ weather.wind_speed }} m/s</div>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
